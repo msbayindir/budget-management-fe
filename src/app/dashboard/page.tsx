@@ -1,18 +1,21 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/contexts/auth-context';
 import { useMonthlyAnalytics, useTopCategory } from '@/lib/hooks/use-expenses';
 import { Navbar } from '@/components/layout/navbar';
 import { StatsCard } from '@/components/dashboard/stats-card';
 import { ExpenseChart } from '@/components/dashboard/expense-chart';
-import { QuickActionsModal } from '@/components/ui/quick-actions-modal';
-import { TrendingUp, DollarSign, Calendar } from 'lucide-react';
+import { NewExpenseModal } from '@/components/modals/new-expense-modal';
+import { AllExpensesModal } from '@/components/modals/all-expenses-modal';
+import { TrendingUp, DollarSign, Calendar, Plus, Eye } from 'lucide-react';
 
 export default function DashboardPage() {
   const { isAuthenticated, isLoading } = useAuth();
   const router = useRouter();
+  const [showNewExpense, setShowNewExpense] = useState(false);
+  const [showAllExpenses, setShowAllExpenses] = useState(false);
 
   const currentDate = new Date();
   const currentYear = currentDate.getFullYear();
@@ -68,7 +71,25 @@ export default function DashboardPage() {
                   {getMonthName(currentMonth)} {currentYear} ayına ait harcama özetiniz
                 </p>
               </div>
-              <QuickActionsModal />
+              
+              {/* Action Buttons */}
+              <div className="flex space-x-3">
+                <button
+                  onClick={() => setShowNewExpense(true)}
+                  className="inline-flex items-center space-x-2 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors font-medium shadow-sm"
+                >
+                  <Plus className="h-4 w-4" />
+                  <span>Yeni Harcama</span>
+                </button>
+                
+                <button
+                  onClick={() => setShowAllExpenses(true)}
+                  className="inline-flex items-center space-x-2 bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors font-medium shadow-sm"
+                >
+                  <Eye className="h-4 w-4" />
+                  <span>Tüm Harcamalar</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -150,7 +171,16 @@ export default function DashboardPage() {
         </div>
       </main>
       
-
+      {/* Modals */}
+      <NewExpenseModal 
+        isOpen={showNewExpense} 
+        onClose={() => setShowNewExpense(false)} 
+      />
+      
+      <AllExpensesModal 
+        isOpen={showAllExpenses} 
+        onClose={() => setShowAllExpenses(false)} 
+      />
     </div>
   );
 }
