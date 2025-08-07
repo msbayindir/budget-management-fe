@@ -51,56 +51,60 @@ export function ExpenseChart() {
   }
 
   const renderDateControls = () => (
-    <div className="flex items-center justify-between mb-4">
-      <h3 className="text-lg font-semibold text-gray-900">
-        Kategori Dağılımı
-      </h3>
-      
-      {/* Date Controls */}
-      <div className="flex items-center space-x-2">
-        <button
-          onClick={handlePreviousMonth}
-          className="p-1 hover:bg-gray-100 rounded transition-colors"
-          disabled={isLoading}
-        >
-          <ChevronLeft className="h-4 w-4 text-gray-600" />
-        </button>
+    <div className="mb-4 sm:mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+        <h3 className="text-lg sm:text-xl font-semibold text-gray-900">
+          Kategori Dağılımı
+        </h3>
         
-        <div className="flex items-center space-x-1">
-          <select
-            value={selectedMonth}
-            onChange={handleMonthChange}
-            className="text-sm border border-gray-300 rounded px-2 py-1 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-            disabled={isLoading}
-          >
-            {monthNames.map((month, index) => (
-              <option key={index + 1} value={index + 1}>
-                {month}
-              </option>
-            ))}
-          </select>
-          
-          <select
-            value={selectedYear}
-            onChange={handleYearChange}
-            className="text-sm border border-gray-300 rounded px-2 py-1 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-            disabled={isLoading}
-          >
-            {yearOptions.map((year) => (
-              <option key={year} value={year}>
-                {year}
-              </option>
-            ))}
-          </select>
+        {/* Date Controls - Mobile Optimized */}
+        <div className="flex items-center justify-center sm:justify-end">
+          <div className="flex items-center bg-white rounded-xl shadow-sm border border-gray-200 p-1">
+            <button
+              onClick={handlePreviousMonth}
+              className="p-2 hover:bg-gray-100 rounded-lg transition-colors touch-manipulation"
+              disabled={isLoading}
+            >
+              <ChevronLeft className="h-4 w-4 text-gray-600" />
+            </button>
+            
+            <div className="flex items-center space-x-1 px-2">
+              <select
+                value={selectedMonth}
+                onChange={handleMonthChange}
+                className="text-sm font-medium border-0 bg-transparent focus:ring-0 focus:outline-none cursor-pointer"
+                disabled={isLoading}
+              >
+                {monthNames.map((month, index) => (
+                  <option key={index + 1} value={index + 1}>
+                    {month}
+                  </option>
+                ))}
+              </select>
+              
+              <select
+                value={selectedYear}
+                onChange={handleYearChange}
+                className="text-sm font-medium border-0 bg-transparent focus:ring-0 focus:outline-none cursor-pointer"
+                disabled={isLoading}
+              >
+                {yearOptions.map((year) => (
+                  <option key={year} value={year}>
+                    {year}
+                  </option>
+                ))}
+              </select>
+            </div>
+            
+            <button
+              onClick={handleNextMonth}
+              className="p-2 hover:bg-gray-100 rounded-lg transition-colors touch-manipulation"
+              disabled={isLoading}
+            >
+              <ChevronRight className="h-4 w-4 text-gray-600" />
+            </button>
+          </div>
         </div>
-        
-        <button
-          onClick={handleNextMonth}
-          className="p-1 hover:bg-gray-100 rounded transition-colors"
-          disabled={isLoading}
-        >
-          <ChevronRight className="h-4 w-4 text-gray-600" />
-        </button>
       </div>
     </div>
   );
@@ -179,7 +183,7 @@ export function ExpenseChart() {
           usePointStyle: true,
           pointStyle: 'circle',
           font: {
-            size: 12,
+            size: window.innerWidth < 640 ? 10 : 12,
             weight: '500' as const,
           },
           color: '#374151',
@@ -251,8 +255,8 @@ export function ExpenseChart() {
       {/* Chart Container with Glass Effect */}
       <div className="relative">
         <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/50 to-purple-50/50 rounded-xl blur-sm"></div>
-        <div className="relative bg-white/80 backdrop-blur-sm rounded-xl p-4 border border-white/30">
-          <div className="h-72">
+        <div className="relative bg-white/80 backdrop-blur-sm rounded-xl p-3 sm:p-4 border border-white/30">
+          <div className="h-64 sm:h-72">
             <DoughnutChart data={chartData} options={options} />
           </div>
         </div>

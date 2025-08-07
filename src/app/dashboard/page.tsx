@@ -69,40 +69,39 @@ export default function DashboardPage() {
         }}></div>
       </div>
       
-      <main className="relative max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
-        <div className="px-4 py-6 sm:px-0">
-          <div className="mb-8">
-            <div className="flex items-center justify-between">
-              <div>
-                <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-                <p className="mt-1 text-sm text-gray-600">
-                  {getMonthName(currentMonth)} {currentYear} ayına ait harcama özetiniz
-                </p>
-              </div>
+      <main className="relative max-w-7xl mx-auto py-4 sm:py-6 px-4 sm:px-6 lg:px-8">
+        <div className="sm:px-0">
+          <div className="mb-6 sm:mb-8">
+            {/* Header */}
+            <div className="mb-4">
+              <h1 className="text-xl sm:text-2xl font-bold text-gray-900">Dashboard</h1>
+              <p className="mt-1 text-xs sm:text-sm text-gray-600">
+                {getMonthName(currentMonth)} {currentYear} ayına ait harcama özetiniz
+              </p>
+            </div>
+            
+            {/* Action Buttons - Mobile Optimized */}
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-3">
+              <button
+                onClick={() => setShowNewExpense(true)}
+                className="flex-1 sm:flex-none inline-flex items-center justify-center space-x-2 bg-indigo-600 text-white px-4 py-3 sm:py-2 rounded-xl hover:bg-indigo-700 transition-colors font-medium shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+              >
+                <Plus className="h-5 w-5 sm:h-4 sm:w-4" />
+                <span className="text-sm sm:text-base">Yeni Harcama</span>
+              </button>
               
-              {/* Action Buttons */}
-              <div className="flex space-x-3">
-                <button
-                  onClick={() => setShowNewExpense(true)}
-                  className="inline-flex items-center space-x-2 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors font-medium shadow-sm"
-                >
-                  <Plus className="h-4 w-4" />
-                  <span>Yeni Harcama</span>
-                </button>
-                
-                <button
-                  onClick={() => setShowAllExpenses(true)}
-                  className="inline-flex items-center space-x-2 bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors font-medium shadow-sm"
-                >
-                  <Eye className="h-4 w-4" />
-                  <span>Tüm Harcamalar</span>
-                </button>
-              </div>
+              <button
+                onClick={() => setShowAllExpenses(true)}
+                className="flex-1 sm:flex-none inline-flex items-center justify-center space-x-2 bg-gray-600 text-white px-4 py-3 sm:py-2 rounded-xl hover:bg-gray-700 transition-colors font-medium shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+              >
+                <Eye className="h-5 w-5 sm:h-4 sm:w-4" />
+                <span className="text-sm sm:text-base">Tüm Harcamalar</span>
+              </button>
             </div>
           </div>
 
           {/* Stats Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
             <StatsCard
               title="Bu Ay Toplam Harcama"
               value={monthlyData?.success && monthlyData.data?.total !== undefined ? formatCurrency(monthlyData.data.total) : '₺0'}
@@ -132,7 +131,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Charts */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
             <ExpenseChart />
             
             {/* Top Category Details - Modern Design */}
