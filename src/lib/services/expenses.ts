@@ -10,6 +10,7 @@ import {
   CategoryAnalyticsResponse,
   TopCategoryResponse,
   ApiResponse,
+  MonthlyPdfReportResponse,
 } from '../types';
 
 export const expenseService = {
@@ -64,6 +65,13 @@ export const expenseService = {
       params,
       responseType: 'blob', // Important for file download
     });
+    return response.data;
+  },
+
+  // PDF Report
+  getMonthlyPdfReport: async (year: number, month: number): Promise<MonthlyPdfReportResponse> => {
+    const params = { year, month };
+    const response = await api.get('/api/expenses/reports/monthly-pdf', { params });
     return response.data;
   },
 };

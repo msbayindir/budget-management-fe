@@ -115,3 +115,79 @@ export interface ApiResponse<T = any> {
   message: string;
   data: T;
 }
+
+// PDF Report Types
+export interface MonthlyPdfReportData {
+  reportInfo: {
+    generatedAt: string;
+    period: {
+      year: number;
+      month: number;
+      monthName: string;
+      startDate: string;
+      endDate: string;
+    };
+    user: {
+      name: string;
+      email: string;
+    };
+  };
+  summary: {
+    totalAmount: number;
+    totalTransactions: number;
+    averageTransaction: number;
+    highestTransaction: number;
+    lowestTransaction: number;
+    previousMonthTotal: number;
+    monthOverMonthChange: number;
+    monthOverMonthPercentage: number;
+  };
+  categoryBreakdown: {
+    category: string;
+    total: number;
+    count: number;
+    average: number;
+    percentage: number;
+  }[];
+  weeklyBreakdown: {
+    week: number;
+    startDate: string;
+    endDate: string;
+    total: number;
+    count: number;
+    expenses: number;
+  }[];
+  dailySpending: {
+    date: string;
+    total: number;
+    count: number;
+  }[];
+  topExpenses: {
+    id: string;
+    amount: number;
+    category: string;
+    description: string;
+    date: string;
+  }[];
+  allExpenses: {
+    id: string;
+    amount: number;
+    category: string;
+    description: string;
+    date: string;
+    createdAt: string;
+  }[];
+  insights: {
+    mostExpensiveCategory: string;
+    mostFrequentCategory: string;
+    averageDailySpending: number;
+    spendingTrend: string;
+  };
+}
+
+export interface MonthlyPdfReportResponse {
+  success: boolean;
+  message: string;
+  data: MonthlyPdfReportData;
+  timestamp: string;
+}

@@ -3,14 +3,15 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/contexts/auth-context';
-import { useMonthlyAnalytics, useTopCategory, useCategoryAnalytics, useExportCsv } from '@/lib/hooks/use-expenses';
+import { useMonthlyAnalytics, useTopCategory, useCategoryAnalytics, useExportCsv, useMonthlyPdfReport } from '@/lib/hooks/use-expenses';
 import { Navbar } from '@/components/layout/navbar';
 import { StatsCard } from '@/components/dashboard/stats-card';
 import { ExpenseChart } from '@/components/dashboard/expense-chart';
 import { NewExpenseModal } from '@/components/modals/new-expense-modal';
 import { AllExpensesModal } from '@/components/modals/all-expenses-modal';
-import { TrendingUp, DollarSign, Calendar, Plus, Eye, Download } from 'lucide-react';
+import { TrendingUp, DollarSign, Calendar, Plus, Eye, Download, FileText } from 'lucide-react';
 import { downloadCsvFile, generateCsvFilename } from '@/lib/utils/csv-export';
+import { downloadPdfReport, generatePdfFilename } from '@/lib/utils/pdf-export';
 import { showSuccess, showError, showLoading, closeLoading } from '@/lib/utils/swal';
 
 export default function DashboardPage() {
@@ -27,6 +28,7 @@ export default function DashboardPage() {
   const { data: topCategoryData, isLoading: topCategoryLoading } = useTopCategory(currentYear, currentMonth);
   const { data: categoryData, isLoading: categoryLoading } = useCategoryAnalytics(currentYear, currentMonth);
   const exportCsvMutation = useExportCsv();
+  const pdfReportMutation = useMonthlyPdfReport();
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
@@ -48,6 +50,30 @@ export default function DashboardPage() {
       closeLoading();
       console.error('CSV export error:', error);
       showError('Hata!', 'CSV dışa aktarımında bir hata oluştu.');
+    }
+  };
+
+  const handleExportPdf = async () => {
+    try {
+      showLoading('PDF Raporu Oluşturuluyor...', 'Aylık raporunuz hazırlanıyor...');
+      
+      const response = await pdfReportMutation.mutateAsync({ 
+        year: currentYear, 
+        month: currentMonth 
+      });
+      
+      if (response.success) {
+        const filename = generatePdfFilename(currentYear, currentMonth);
+        downloadPdfReport(response.data, filename);
+        closeLoading();
+        showSuccess('Başarılı!', 'Aylık raporunuz PDF olarak indirildi.');
+      } else {
+        throw new Error(response.message || 'PDF raporu oluşturulamadı');
+      }
+    } catch (error) {
+      closeLoading();
+      console.error('PDF export error:', error);
+      showError('Hata!', 'PDF raporu oluşturulurken bir hata oluştu.');
     }
   };
 
@@ -127,6 +153,17 @@ export default function DashboardPage() {
                 <Download className="h-5 w-5 sm:h-4 sm:w-4" />
                 <span className="text-sm sm:text-base">
                   {exportCsvMutation.isPending ? 'İndiriliyor...' : 'CSV İndir'}
+                </span>
+              </button>
+              
+              <button
+                onClick={handleExportPdf}
+                disabled={pdfReportMutation.isPending}
+                className="flex-1 sm:flex-none inline-flex items-center justify-center space-x-2 bg-red-600 text-white px-4 py-3 sm:py-2 rounded-xl hover:bg-red-700 transition-colors font-medium shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <FileText className="h-5 w-5 sm:h-4 sm:w-4" />
+                <span className="text-sm sm:text-base">
+                  {pdfReportMutation.isPending ? 'Oluşturuluyor...' : 'PDF Rapor'}
                 </span>
               </button>
             </div>

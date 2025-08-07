@@ -43,13 +43,7 @@ export function Navbar() {
               <Home className="h-4 w-4" />
               <span>Dashboard</span>
             </Link>
-            <Link
-              href="/expenses"
-              className="flex items-center space-x-1 text-gray-600 hover:text-gray-900 transition-colors"
-            >
-              <Plus className="h-4 w-4" />
-              <span>Harcamalar</span>
-            </Link>
+          
           </div>
 
           {/* User Menu */}

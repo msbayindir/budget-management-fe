@@ -87,3 +87,10 @@ export const useExportCsv = () => {
     mutationFn: (params?: ExpenseQueryParams) => expenseService.exportToCsv(params),
   });
 };
+
+export const useMonthlyPdfReport = () => {
+  return useMutation({
+    mutationFn: ({ year, month }: { year: number; month: number }) => 
+      expenseService.getMonthlyPdfReport(year, month),
+  });
+};
