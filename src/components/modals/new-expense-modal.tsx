@@ -11,7 +11,6 @@ interface NewExpenseModalProps {
 
 export function NewExpenseModal({ isOpen, onClose }: NewExpenseModalProps) {
   const [formData, setFormData] = useState({
-    title: "",
     amount: "",
     category: "",
     description: "",
@@ -33,7 +32,7 @@ export function NewExpenseModal({ isOpen, onClose }: NewExpenseModalProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.title || !formData.amount || !formData.category) {
+    if (!formData.amount || !formData.category) {
       alert("Lütfen tüm zorunlu alanları doldurun");
       return;
     }
@@ -43,7 +42,6 @@ export function NewExpenseModal({ isOpen, onClose }: NewExpenseModalProps) {
       const dateTime = new Date(formData.date + "T12:00:00.000Z").toISOString();
 
       await createExpenseMutation.mutateAsync({
-        title: formData.title,
         amount: parseFloat(formData.amount),
         category: formData.category,
         description: formData.description || undefined,
@@ -52,7 +50,6 @@ export function NewExpenseModal({ isOpen, onClose }: NewExpenseModalProps) {
 
       // Reset form and close modal
       setFormData({
-        title: "",
         amount: "",
         category: "",
         description: "",

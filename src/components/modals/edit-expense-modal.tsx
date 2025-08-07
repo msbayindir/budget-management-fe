@@ -13,7 +13,6 @@ interface EditExpenseModalProps {
 
 export function EditExpenseModal({ isOpen, onClose, expense }: EditExpenseModalProps) {
   const [formData, setFormData] = useState({
-    title: '',
     amount: '',
     category: '',
     description: '',
@@ -35,7 +34,6 @@ export function EditExpenseModal({ isOpen, onClose, expense }: EditExpenseModalP
   useEffect(() => {
     if (expense) {
       setFormData({
-        title: expense.title,
         amount: expense.amount.toString(),
         category: expense.category,
         description: expense.description || '',
@@ -47,7 +45,7 @@ export function EditExpenseModal({ isOpen, onClose, expense }: EditExpenseModalP
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!formData.title || !formData.amount || !formData.category) {
+    if ( !formData.amount || !formData.category) {
       alert('Lütfen tüm zorunlu alanları doldurun');
       return;
     }
@@ -59,7 +57,6 @@ export function EditExpenseModal({ isOpen, onClose, expense }: EditExpenseModalP
       await updateExpenseMutation.mutateAsync({
         id: expense.id,
         data: {
-          title: formData.title,
           amount: parseFloat(formData.amount),
           category: formData.category,
           description: formData.description || undefined,

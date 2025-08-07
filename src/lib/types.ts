@@ -39,7 +39,6 @@ export interface Expense {
 }
 
 export interface CreateExpenseDto {
-  title: string;
   amount: number;
   category: string;
   description?: string;
@@ -47,7 +46,6 @@ export interface CreateExpenseDto {
 }
 
 export interface UpdateExpenseDto {
-  title?: string;
   amount?: number;
   category?: string;
   description?: string;
