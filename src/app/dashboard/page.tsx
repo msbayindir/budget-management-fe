@@ -7,6 +7,7 @@ import { useMonthlyAnalytics, useTopCategory } from '@/lib/hooks/use-expenses';
 import { Navbar } from '@/components/layout/navbar';
 import { StatsCard } from '@/components/dashboard/stats-card';
 import { ExpenseChart } from '@/components/dashboard/expense-chart';
+import { QuickActionsModal } from '@/components/ui/quick-actions-modal';
 import { TrendingUp, DollarSign, Calendar } from 'lucide-react';
 
 export default function DashboardPage() {
@@ -60,10 +61,15 @@ export default function DashboardPage() {
       <main className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
         <div className="px-4 py-6 sm:px-0">
           <div className="mb-8">
-            <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-            <p className="mt-1 text-sm text-gray-600">
-              {getMonthName(currentMonth)} {currentYear} ayına ait harcama özetiniz
-            </p>
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+                <p className="mt-1 text-sm text-gray-600">
+                  {getMonthName(currentMonth)} {currentYear} ayına ait harcama özetiniz
+                </p>
+              </div>
+              <QuickActionsModal />
+            </div>
           </div>
 
           {/* Stats Cards */}
@@ -140,26 +146,11 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Quick Actions */}
-          <div className="mt-8 bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Hızlı İşlemler</h3>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button
-                onClick={() => router.push('/expenses/new')}
-                className="flex-1 bg-indigo-600 text-white px-4 py-3 rounded-lg hover:bg-indigo-700 transition-colors font-medium"
-              >
-                Yeni Harcama Ekle
-              </button>
-              <button
-                onClick={() => router.push('/expenses')}
-                className="flex-1 bg-gray-100 text-gray-700 px-4 py-3 rounded-lg hover:bg-gray-200 transition-colors font-medium"
-              >
-                Tüm Harcamaları Görüntüle
-              </button>
-            </div>
-          </div>
+
         </div>
       </main>
+      
+
     </div>
   );
 }

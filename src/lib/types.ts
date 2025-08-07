@@ -28,6 +28,7 @@ export interface RegisterCredentials {
 
 export interface Expense {
   id: string;
+  title: string;
   amount: number;
   category: string;
   description?: string;
@@ -38,6 +39,7 @@ export interface Expense {
 }
 
 export interface CreateExpenseDto {
+  title: string;
   amount: number;
   category: string;
   description?: string;
@@ -45,6 +47,7 @@ export interface CreateExpenseDto {
 }
 
 export interface UpdateExpenseDto {
+  title?: string;
   amount?: number;
   category?: string;
   description?: string;
@@ -53,6 +56,7 @@ export interface UpdateExpenseDto {
 
 export interface ExpenseQueryParams {
   category?: string;
+  search?: string;
   startDate?: string;
   endDate?: string;
   page?: number;
@@ -65,6 +69,7 @@ export interface ExpensesResponse {
   data: {
     expenses: Expense[];
     pagination: {
+      currentPage: number;
       page: number;
       limit: number;
       total: number;
