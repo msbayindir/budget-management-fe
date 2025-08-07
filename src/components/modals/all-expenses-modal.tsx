@@ -5,6 +5,7 @@ import { X, Eye, Edit, Trash2, Search, Filter } from 'lucide-react';
 import { useExpenses, useDeleteExpense } from '@/lib/hooks/use-expenses';
 import { Expense } from '@/lib/types';
 import { EditExpenseModal } from '@/components/modals/edit-expense-modal';
+import { showDeleteConfirm, showSuccess, showError } from '@/lib/utils/swal';
 
 interface AllExpensesModalProps {
   isOpen: boolean;
@@ -47,12 +48,16 @@ export function AllExpensesModal({ isOpen, onClose }: AllExpensesModalProps) {
     return new Date(dateString).toLocaleDateString('tr-TR');
   };
 
-  const handleDelete = async (id: string) => {
-    if (window.confirm('Bu harcamayı silmek istediğinizden emin misiniz?')) {
+  const handleDelete = async (id: string, expenseName?: string) => {
+    const result = await showDeleteConfirm(expenseName || 'Bu harcama');
+    
+    if (result.isConfirmed) {
       try {
         await deleteExpenseMutation.mutateAsync(id);
+        showSuccess('Başarılı!', 'Harcama başarıyla silindi.');
       } catch (error) {
         console.error('Error deleting expense:', error);
+        showError('Hata!', 'Harcama silinirken bir hata oluştu.');
       }
     }
   };
@@ -186,7 +191,7 @@ export function AllExpensesModal({ isOpen, onClose }: AllExpensesModalProps) {
                               <Edit className="h-4 w-4" />
                             </button>
                             <button
-                              onClick={() => handleDelete(expense.id)}
+                              onClick={() => handleDelete(expense.id, expense.description)}
                               disabled={deleteExpenseMutation.isPending}
                               className="p-2 text-red-600 hover:bg-red-100 rounded-lg transition-colors disabled:opacity-50"
                               title="Sil"
