@@ -70,7 +70,7 @@ export default function DashboardPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
             <StatsCard
               title="Bu Ay Toplam Harcama"
-              value={monthlyData?.success ? formatCurrency(monthlyData.data.total) : '₺0'}
+              value={monthlyData?.success && monthlyData.data?.total !== undefined ? formatCurrency(monthlyData.data.total) : '₺0'}
               icon={DollarSign}
               iconColor="text-blue-600"
               bgColor="bg-blue-100"
@@ -79,7 +79,7 @@ export default function DashboardPage() {
             
             <StatsCard
               title="En Çok Harcanan Kategori"
-              value={topCategoryData?.success ? topCategoryData.data.category : 'Veri yok'}
+              value={topCategoryData?.success && topCategoryData.data?.category ? topCategoryData.data.category : 'Veri yok'}
               icon={TrendingUp}
               iconColor="text-green-600"
               bgColor="bg-green-100"
@@ -88,7 +88,7 @@ export default function DashboardPage() {
             
             <StatsCard
               title="Bu Ay Harcama Sayısı"
-              value={monthlyData?.success ? monthlyData.data.count.toString() : '0'}
+              value={monthlyData?.success && monthlyData.data?.count !== undefined ? monthlyData.data.count.toString() : '0'}
               icon={Calendar}
               iconColor="text-purple-600"
               bgColor="bg-purple-100"
@@ -109,27 +109,27 @@ export default function DashboardPage() {
                 <div className="flex items-center justify-center h-32">
                   <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-indigo-600"></div>
                 </div>
-              ) : topCategoryData?.success ? (
+              ) : topCategoryData?.success && topCategoryData.data ? (
                 <div className="space-y-4">
                   <div className="bg-gradient-to-r from-indigo-50 to-blue-50 rounded-lg p-4">
                     <div className="flex items-center justify-between">
                       <div>
                         <h4 className="font-medium text-gray-900">
-                          {topCategoryData.data.category}
+                          {topCategoryData.data.category || 'Bilinmeyen Kategori'}
                         </h4>
                         <p className="text-sm text-gray-600">
-                          {topCategoryData.data.count} harcama
+                          {topCategoryData.data.count || 0} harcama
                         </p>
                       </div>
                       <div className="text-right">
                         <p className="text-2xl font-bold text-indigo-600">
-                          {formatCurrency(topCategoryData.data.total)}
+                          {formatCurrency(topCategoryData.data.total || 0)}
                         </p>
                       </div>
                     </div>
                   </div>
                   <p className="text-sm text-gray-500">
-                    Bu kategoride bu ay toplam {topCategoryData.data.count} adet harcama yaptınız.
+                    Bu kategoride bu ay toplam {topCategoryData.data.count || 0} adet harcama yaptınız.
                   </p>
                 </div>
               ) : (
