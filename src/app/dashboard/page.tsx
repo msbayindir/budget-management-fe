@@ -58,10 +58,18 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
       <Navbar />
       
-      <main className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-30 pointer-events-none">
+        <div className="absolute inset-0 bg-gradient-to-br from-indigo-100/20 to-purple-100/20"></div>
+        <div className="absolute inset-0" style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236366f1' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+        }}></div>
+      </div>
+      
+      <main className="relative max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
         <div className="px-4 py-6 sm:px-0">
           <div className="mb-8">
             <div className="flex items-center justify-between">
@@ -127,41 +135,129 @@ export default function DashboardPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <ExpenseChart />
             
-            {/* Top Category Details */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
-                En Çok Harcanan Kategori Detayı
-              </h3>
+            {/* Top Category Details - Modern Design */}
+            <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-6 hover:shadow-2xl transition-all duration-300">
+              <div className="flex items-center space-x-3 mb-6">
+                <div className="p-2 bg-gradient-to-br from-emerald-100 to-teal-100 rounded-xl">
+                  <TrendingUp className="h-5 w-5 text-emerald-600" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900">
+                    En Çok Harcanan Kategori
+                  </h3>
+                  <p className="text-sm text-gray-500">Bu ayın detaylı analizi</p>
+                </div>
+              </div>
+              
               {topCategoryLoading ? (
-                <div className="flex items-center justify-center h-32">
-                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-indigo-600"></div>
+                <div className="flex items-center justify-center h-40">
+                  <div className="relative">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600"></div>
+                    <div className="absolute inset-0 animate-ping rounded-full h-8 w-8 border border-emerald-400 opacity-20"></div>
+                  </div>
                 </div>
               ) : topCategoryData?.success && topCategoryData.data ? (
-                <div className="space-y-4">
-                  <div className="bg-gradient-to-r from-indigo-50 to-blue-50 rounded-lg p-4">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h4 className="font-medium text-gray-900">
-                          {topCategoryData.data.category || 'Bilinmeyen Kategori'}
-                        </h4>
-                        <p className="text-sm text-gray-600">
-                          {topCategoryData.data.count || 0} harcama
-                        </p>
+                <div className="space-y-6">
+                  {/* Main Category Card */}
+                  <div className="relative overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-br from-emerald-50/50 to-teal-50/50 rounded-xl blur-sm"></div>
+                    <div className="relative bg-white/80 backdrop-blur-sm rounded-xl p-6 border border-white/30">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-4">
+                          <div className="p-3 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-xl shadow-lg">
+                            <div className="w-6 h-6 bg-white rounded-md flex items-center justify-center">
+                              <div className="w-3 h-3 bg-emerald-500 rounded-full"></div>
+                            </div>
+                          </div>
+                          <div>
+                            <h4 className="text-xl font-bold text-gray-900">
+                              {topCategoryData.data.category || 'Bilinmeyen Kategori'}
+                            </h4>
+                            <div className="flex items-center space-x-2 mt-1">
+                              <div className="flex items-center space-x-1">
+                                <div className="w-2 h-2 bg-emerald-400 rounded-full"></div>
+                                <span className="text-sm text-gray-600">
+                                  {topCategoryData.data.count || 0} işlem
+                                </span>
+                              </div>
+                              <span className="text-gray-400">•</span>
+                              <span className="text-sm text-gray-600">
+                                Bu ay
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className="flex items-center space-x-1">
+                            <TrendingUp className="h-5 w-5 text-emerald-600" />
+                            <span className="text-3xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
+                              {formatCurrency(topCategoryData.data.total || 0)}
+                            </span>
+                          </div>
+                          <p className="text-sm text-gray-500 mt-1">Toplam Harcama</p>
+                        </div>
                       </div>
-                      <div className="text-right">
-                        <p className="text-2xl font-bold text-indigo-600">
-                          {formatCurrency(topCategoryData.data.total || 0)}
+                    </div>
+                  </div>
+                  
+                  {/* Stats Grid */}
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 border border-blue-100">
+                      <div className="flex items-center space-x-2">
+                        <div className="p-1.5 bg-blue-100 rounded-lg">
+                          <Calendar className="h-4 w-4 text-blue-600" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium text-gray-700">İşlem Sayısı</p>
+                          <p className="text-lg font-bold text-blue-600">
+                            {topCategoryData.data.count || 0}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-4 border border-purple-100">
+                      <div className="flex items-center space-x-2">
+                        <div className="p-1.5 bg-purple-100 rounded-lg">
+                          <DollarSign className="h-4 w-4 text-purple-600" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium text-gray-700">Ortalama</p>
+                          <p className="text-lg font-bold text-purple-600">
+                            {formatCurrency((topCategoryData.data.total || 0) / (topCategoryData.data.count || 1))}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Insight */}
+                  <div className="bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl p-4 border border-amber-100">
+                    <div className="flex items-start space-x-3">
+                      <div className="p-1.5 bg-amber-100 rounded-lg mt-0.5">
+                        <TrendingUp className="h-4 w-4 text-amber-600" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium text-amber-800 mb-1">💡 Analiz</p>
+                        <p className="text-sm text-amber-700">
+                          <strong>{topCategoryData.data.category}</strong> kategorisinde bu ay <strong>{topCategoryData.data.count}</strong> adet harcama yaparak 
+                          toplam <strong>{formatCurrency(topCategoryData.data.total || 0)}</strong> harcadınız.
                         </p>
                       </div>
                     </div>
                   </div>
-                  <p className="text-sm text-gray-500">
-                    Bu kategoride bu ay toplam {topCategoryData.data.count || 0} adet harcama yaptınız.
-                  </p>
                 </div>
               ) : (
-                <div className="flex items-center justify-center h-32 text-gray-500">
-                  <p>Bu ay için kategori verisi bulunamadı</p>
+                <div className="flex flex-col items-center justify-center h-40 text-gray-500">
+                  <div className="p-3 bg-gray-100 rounded-full mb-3">
+                    <TrendingUp className="h-6 w-6 text-gray-400" />
+                  </div>
+                  <p className="text-center">
+                    Bu ay için kategori verisi bulunamadı
+                  </p>
+                  <p className="text-sm text-gray-400 mt-1">
+                    Harcama ekleyerek analiz başlatın
+                  </p>
                 </div>
               )}
             </div>
