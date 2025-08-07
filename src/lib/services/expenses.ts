@@ -7,6 +7,7 @@ import {
   ExpensesResponse,
   MonthlyAnalytics,
   CategoryAnalytics,
+  CategoryAnalyticsResponse,
   TopCategoryResponse,
   ApiResponse,
 } from '../types';
@@ -45,7 +46,7 @@ export const expenseService = {
     return response.data;
   },
 
-  getCategoryAnalytics: async (year?: number, month?: number): Promise<ApiResponse<CategoryAnalytics[]>> => {
+  getCategoryAnalytics: async (year?: number, month?: number): Promise<CategoryAnalyticsResponse> => {
     const params = { year, month };
     const response = await api.get('/api/expenses/analytics/categories', { params });
     return response.data;

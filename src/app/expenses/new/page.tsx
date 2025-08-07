@@ -63,11 +63,14 @@ export default function NewExpensePage() {
     }
 
     try {
+      // Convert date to ISO datetime string for backend
+      const dateTime = new Date(formData.date + 'T12:00:00.000Z').toISOString();
+      
       await createExpenseMutation.mutateAsync({
         amount: parseFloat(formData.amount),
         category: formData.category.trim(),
         description: formData.description.trim() || undefined,
-        date: formData.date,
+        date: dateTime,
       });
 
       router.push('/expenses');
@@ -138,7 +141,7 @@ export default function NewExpensePage() {
                       min="0"
                       value={formData.amount}
                       onChange={handleInputChange}
-                      className={`pl-8 pr-4 py-2 w-full border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
+                      className={`pl-8 pr-4 py-2 w-full border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-gray-900 placeholder-gray-400 ${
                         errors.amount ? 'border-red-300' : 'border-gray-300'
                       }`}
                       placeholder="0.00"
@@ -159,7 +162,7 @@ export default function NewExpensePage() {
                     name="date"
                     value={formData.date}
                     onChange={handleInputChange}
-                    className={`px-3 py-2 w-full border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
+                    className={`px-3 py-2 w-full border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-gray-900 ${
                       errors.date ? 'border-red-300' : 'border-gray-300'
                     }`}
                   />
@@ -179,7 +182,7 @@ export default function NewExpensePage() {
                   name="category"
                   value={formData.category}
                   onChange={handleInputChange}
-                  className={`px-3 py-2 w-full border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
+                  className={`px-3 py-2 w-full border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-gray-900 placeholder-gray-400 ${
                     errors.category ? 'border-red-300' : 'border-gray-300'
                   }`}
                   placeholder="Kategori adı girin"
@@ -222,7 +225,7 @@ export default function NewExpensePage() {
                   rows={3}
                   value={formData.description}
                   onChange={handleInputChange}
-                  className="px-3 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  className="px-3 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-gray-900 placeholder-gray-400"
                   placeholder="Harcama hakkında ek bilgi (opsiyonel)"
                 />
               </div>

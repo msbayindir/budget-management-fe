@@ -87,6 +87,16 @@ export interface CategoryAnalytics {
   percentage: number;
 }
 
+export interface CategoryAnalyticsResponse {
+  success: boolean;
+  message: string;
+  data: {
+    categories: CategoryAnalytics[];
+    totalAmount: number;
+    period: string;
+  };
+}
+
 export interface TopCategoryResponse {
   success: boolean;
   message: string;
