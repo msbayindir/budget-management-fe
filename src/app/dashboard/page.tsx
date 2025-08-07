@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/contexts/auth-context';
-import { useMonthlyAnalytics, useTopCategory } from '@/lib/hooks/use-expenses';
+import { useMonthlyAnalytics, useTopCategory, useCategoryAnalytics } from '@/lib/hooks/use-expenses';
 import { Navbar } from '@/components/layout/navbar';
 import { StatsCard } from '@/components/dashboard/stats-card';
 import { ExpenseChart } from '@/components/dashboard/expense-chart';
@@ -23,6 +23,7 @@ export default function DashboardPage() {
 
   const { data: monthlyData, isLoading: monthlyLoading } = useMonthlyAnalytics(currentYear, currentMonth);
   const { data: topCategoryData, isLoading: topCategoryLoading } = useTopCategory(currentYear, currentMonth);
+  const { data: categoryData, isLoading: categoryLoading } = useCategoryAnalytics(currentYear, currentMonth);
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
@@ -122,11 +123,17 @@ export default function DashboardPage() {
             
             <StatsCard
               title="Bu Ay Harcama Sayısı"
-              value={monthlyData?.success && monthlyData.data?.count !== undefined ? monthlyData.data.count.toString() : '0'}
+              value={
+                categoryData?.success && categoryData.data?.categories 
+                  ? categoryData.data.categories.reduce((sum, cat) => sum + (cat.count || 0), 0).toString()
+                  : monthlyData?.success && monthlyData.data?.count !== undefined 
+                    ? monthlyData.data.count.toString() 
+                    : '0'
+              }
               icon={Calendar}
               iconColor="text-purple-600"
               bgColor="bg-purple-100"
-              isLoading={monthlyLoading}
+              isLoading={monthlyLoading || categoryLoading}
             />
           </div>
 
