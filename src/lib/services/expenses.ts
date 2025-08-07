@@ -57,4 +57,13 @@ export const expenseService = {
     const response = await api.get('/api/expenses/analytics/top-category', { params });
     return response.data;
   },
+
+  // Export
+  exportToCsv: async (params?: ExpenseQueryParams): Promise<Blob> => {
+    const response = await api.get('/api/expenses/export/csv', {
+      params,
+      responseType: 'blob', // Important for file download
+    });
+    return response.data;
+  },
 };

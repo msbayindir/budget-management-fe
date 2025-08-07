@@ -81,3 +81,9 @@ export const useTopCategory = (year?: number, month?: number) => {
     queryFn: () => expenseService.getTopCategory(year, month),
   });
 };
+
+export const useExportCsv = () => {
+  return useMutation({
+    mutationFn: (params?: ExpenseQueryParams) => expenseService.exportToCsv(params),
+  });
+};

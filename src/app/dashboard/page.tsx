@@ -3,13 +3,15 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/contexts/auth-context';
-import { useMonthlyAnalytics, useTopCategory, useCategoryAnalytics } from '@/lib/hooks/use-expenses';
+import { useMonthlyAnalytics, useTopCategory, useCategoryAnalytics, useExportCsv } from '@/lib/hooks/use-expenses';
 import { Navbar } from '@/components/layout/navbar';
 import { StatsCard } from '@/components/dashboard/stats-card';
 import { ExpenseChart } from '@/components/dashboard/expense-chart';
 import { NewExpenseModal } from '@/components/modals/new-expense-modal';
 import { AllExpensesModal } from '@/components/modals/all-expenses-modal';
-import { TrendingUp, DollarSign, Calendar, Plus, Eye } from 'lucide-react';
+import { TrendingUp, DollarSign, Calendar, Plus, Eye, Download } from 'lucide-react';
+import { downloadCsvFile, generateCsvFilename } from '@/lib/utils/csv-export';
+import { showSuccess, showError, showLoading, closeLoading } from '@/lib/utils/swal';
 
 export default function DashboardPage() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -24,12 +26,30 @@ export default function DashboardPage() {
   const { data: monthlyData, isLoading: monthlyLoading } = useMonthlyAnalytics(currentYear, currentMonth);
   const { data: topCategoryData, isLoading: topCategoryLoading } = useTopCategory(currentYear, currentMonth);
   const { data: categoryData, isLoading: categoryLoading } = useCategoryAnalytics(currentYear, currentMonth);
+  const exportCsvMutation = useExportCsv();
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
       router.push('/login');
     }
   }, [isAuthenticated, isLoading, router]);
+
+  const handleExportCsv = async () => {
+    try {
+      showLoading('CSV Dışa Aktarılıyor...', 'Harcamalarınız hazırlanıyor...');
+      
+      const blob = await exportCsvMutation.mutateAsync();
+      const filename = generateCsvFilename();
+      
+      downloadCsvFile(blob, filename);
+      closeLoading();
+      showSuccess('Başarılı!', 'Harcamalarınız CSV olarak indirildi.');
+    } catch (error) {
+      closeLoading();
+      console.error('CSV export error:', error);
+      showError('Hata!', 'CSV dışa aktarımında bir hata oluştu.');
+    }
+  };
 
   if (isLoading) {
     return (
@@ -97,6 +117,17 @@ export default function DashboardPage() {
               >
                 <Eye className="h-5 w-5 sm:h-4 sm:w-4" />
                 <span className="text-sm sm:text-base">Tüm Harcamalar</span>
+              </button>
+              
+              <button
+                onClick={handleExportCsv}
+                disabled={exportCsvMutation.isPending}
+                className="flex-1 sm:flex-none inline-flex items-center justify-center space-x-2 bg-green-600 text-white px-4 py-3 sm:py-2 rounded-xl hover:bg-green-700 transition-colors font-medium shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <Download className="h-5 w-5 sm:h-4 sm:w-4" />
+                <span className="text-sm sm:text-base">
+                  {exportCsvMutation.isPending ? 'İndiriliyor...' : 'CSV İndir'}
+                </span>
               </button>
             </div>
           </div>

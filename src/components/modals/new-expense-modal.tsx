@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { X, Plus, DollarSign } from 'lucide-react';
-import { useCreateExpense } from '@/lib/hooks/use-expenses';
+import { useState } from "react";
+import { X, Plus, DollarSign } from "lucide-react";
+import { useCreateExpense } from "@/lib/hooks/use-expenses";
 
 interface NewExpenseModalProps {
   isOpen: boolean;
@@ -11,37 +11,37 @@ interface NewExpenseModalProps {
 
 export function NewExpenseModal({ isOpen, onClose }: NewExpenseModalProps) {
   const [formData, setFormData] = useState({
-    title: '',
-    amount: '',
-    category: '',
-    description: '',
-    date: new Date().toISOString().split('T')[0],
+    title: "",
+    amount: "",
+    category: "",
+    description: "",
+    date: new Date().toISOString().split("T")[0],
   });
 
   const createExpenseMutation = useCreateExpense();
 
   const categories = [
-    'Yemek',
-    'Ulaşım',
-    'Alışveriş',
-    'Sağlık',
-    'Eğlence',
-    'Faturalar',
-    'Diğer',
+    "Yemek",
+    "Ulaşım",
+    "Alışveriş",
+    "Sağlık",
+    "Eğlence",
+    "Faturalar",
+    "Diğer",
   ];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!formData.title || !formData.amount || !formData.category) {
-      alert('Lütfen tüm zorunlu alanları doldurun');
+      alert("Lütfen tüm zorunlu alanları doldurun");
       return;
     }
 
     try {
       // Convert date to ISO datetime string for backend
-      const dateTime = new Date(formData.date + 'T12:00:00.000Z').toISOString();
-      
+      const dateTime = new Date(formData.date + "T12:00:00.000Z").toISOString();
+
       await createExpenseMutation.mutateAsync({
         title: formData.title,
         amount: parseFloat(formData.amount),
@@ -52,21 +52,25 @@ export function NewExpenseModal({ isOpen, onClose }: NewExpenseModalProps) {
 
       // Reset form and close modal
       setFormData({
-        title: '',
-        amount: '',
-        category: '',
-        description: '',
-        date: new Date().toISOString().split('T')[0],
+        title: "",
+        amount: "",
+        category: "",
+        description: "",
+        date: new Date().toISOString().split("T")[0],
       });
       onClose();
     } catch (error) {
-      console.error('Error creating expense:', error);
+      console.error("Error creating expense:", error);
     }
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >
+  ) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   if (!isOpen) return null;
@@ -74,7 +78,7 @@ export function NewExpenseModal({ isOpen, onClose }: NewExpenseModalProps) {
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
       {/* Backdrop */}
-      <div 
+      <div
         className="fixed inset-0 bg-black bg-opacity-50 transition-opacity"
         onClick={onClose}
       />
@@ -103,25 +107,13 @@ export function NewExpenseModal({ isOpen, onClose }: NewExpenseModalProps) {
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Title */}
-            <div>
-              <label htmlFor="title" className="block text-sm font-medium text-gray-700 mb-1">
-                Başlık *
-              </label>
-              <input
-                type="text"
-                id="title"
-                name="title"
-                value={formData.title}
-                onChange={handleInputChange}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-gray-900 placeholder-gray-400"
-                placeholder="Harcama başlığı"
-                required
-              />
-            </div>
 
             {/* Amount */}
             <div>
-              <label htmlFor="amount" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="amount"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Tutar *
               </label>
               <div className="relative">
@@ -145,7 +137,10 @@ export function NewExpenseModal({ isOpen, onClose }: NewExpenseModalProps) {
 
             {/* Category */}
             <div>
-              <label htmlFor="category" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="category"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Kategori *
               </label>
               <select
@@ -167,7 +162,10 @@ export function NewExpenseModal({ isOpen, onClose }: NewExpenseModalProps) {
 
             {/* Date */}
             <div>
-              <label htmlFor="date" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="date"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Tarih *
               </label>
               <input
@@ -183,7 +181,10 @@ export function NewExpenseModal({ isOpen, onClose }: NewExpenseModalProps) {
 
             {/* Description */}
             <div>
-              <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="description"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Açıklama
               </label>
               <textarea
@@ -211,7 +212,7 @@ export function NewExpenseModal({ isOpen, onClose }: NewExpenseModalProps) {
                 disabled={createExpenseMutation.isPending}
                 className="flex-1 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {createExpenseMutation.isPending ? 'Kaydediliyor...' : 'Kaydet'}
+                {createExpenseMutation.isPending ? "Kaydediliyor..." : "Kaydet"}
               </button>
             </div>
           </form>
