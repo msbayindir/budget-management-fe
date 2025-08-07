@@ -134,95 +134,95 @@ export default function DashboardPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
             <ExpenseChart />
             
-            {/* Top Category Details - Modern Design */}
-            <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-6 hover:shadow-2xl transition-all duration-300">
-              <div className="flex items-center space-x-3 mb-6">
+            {/* Top Category Details - Full Featured Mobile Responsive */}
+            <div className="bg-white/70 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-4 sm:p-6 hover:shadow-2xl transition-all duration-300">
+              <div className="flex items-center space-x-3 mb-4 sm:mb-6">
                 <div className="p-2 bg-gradient-to-br from-emerald-100 to-teal-100 rounded-xl">
-                  <TrendingUp className="h-5 w-5 text-emerald-600" />
+                  <TrendingUp className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-600" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-900">
+                  <h3 className="text-base sm:text-lg font-semibold text-gray-900">
                     En Çok Harcanan Kategori
                   </h3>
-                  <p className="text-sm text-gray-500">Bu ayın detaylı analizi</p>
+                  <p className="text-xs sm:text-sm text-gray-500">Bu ayın detaylı analizi</p>
                 </div>
               </div>
               
               {topCategoryLoading ? (
-                <div className="flex items-center justify-center h-40">
+                <div className="flex items-center justify-center h-32 sm:h-40">
                   <div className="relative">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600"></div>
-                    <div className="absolute inset-0 animate-ping rounded-full h-8 w-8 border border-emerald-400 opacity-20"></div>
+                    <div className="animate-spin rounded-full h-6 w-6 sm:h-8 sm:w-8 border-b-2 border-emerald-600"></div>
+                    <div className="absolute inset-0 animate-ping rounded-full h-6 w-6 sm:h-8 sm:w-8 border border-emerald-400 opacity-20"></div>
                   </div>
                 </div>
               ) : topCategoryData?.success && topCategoryData.data ? (
-                <div className="space-y-6">
+                <div className="space-y-4 sm:space-y-6">
                   {/* Main Category Card */}
                   <div className="relative overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-br from-emerald-50/50 to-teal-50/50 rounded-xl blur-sm"></div>
-                    <div className="relative bg-white/80 backdrop-blur-sm rounded-xl p-6 border border-white/30">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center space-x-4">
-                          <div className="p-3 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-xl shadow-lg">
-                            <div className="w-6 h-6 bg-white rounded-md flex items-center justify-center">
-                              <div className="w-3 h-3 bg-emerald-500 rounded-full"></div>
+                    <div className="relative bg-white/80 backdrop-blur-sm rounded-xl p-4 sm:p-6 border border-white/30">
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
+                        <div className="flex items-center space-x-3 sm:space-x-4">
+                          <div className="p-2 sm:p-3 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-xl shadow-lg">
+                            <div className="w-5 h-5 sm:w-6 sm:h-6 bg-white rounded-md flex items-center justify-center">
+                              <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 bg-emerald-500 rounded-full"></div>
                             </div>
                           </div>
                           <div>
-                            <h4 className="text-xl font-bold text-gray-900">
+                            <h4 className="text-lg sm:text-xl font-bold text-gray-900">
                               {topCategoryData.data.category || 'Bilinmeyen Kategori'}
                             </h4>
                             <div className="flex items-center space-x-2 mt-1">
                               <div className="flex items-center space-x-1">
                                 <div className="w-2 h-2 bg-emerald-400 rounded-full"></div>
-                                <span className="text-sm text-gray-600">
+                                <span className="text-xs sm:text-sm text-gray-600">
                                   {topCategoryData.data.count || 0} işlem
                                 </span>
                               </div>
                               <span className="text-gray-400">•</span>
-                              <span className="text-sm text-gray-600">
+                              <span className="text-xs sm:text-sm text-gray-600">
                                 Bu ay
                               </span>
                             </div>
                           </div>
                         </div>
-                        <div className="text-right">
-                          <div className="flex items-center space-x-1">
-                            <TrendingUp className="h-5 w-5 text-emerald-600" />
-                            <span className="text-3xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
+                        <div className="text-center sm:text-right">
+                          <div className="flex items-center justify-center sm:justify-end space-x-1">
+                            <TrendingUp className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-600" />
+                            <span className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
                               {formatCurrency(topCategoryData.data.total || 0)}
                             </span>
                           </div>
-                          <p className="text-sm text-gray-500 mt-1">Toplam Harcama</p>
+                          <p className="text-xs sm:text-sm text-gray-500 mt-1">Toplam Harcama</p>
                         </div>
                       </div>
                     </div>
                   </div>
                   
                   {/* Stats Grid */}
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4 border border-blue-100">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                    <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-3 sm:p-4 border border-blue-100">
                       <div className="flex items-center space-x-2">
-                        <div className="p-1.5 bg-blue-100 rounded-lg">
-                          <Calendar className="h-4 w-4 text-blue-600" />
+                        <div className="p-1 sm:p-1.5 bg-blue-100 rounded-lg">
+                          <Calendar className="h-3 w-3 sm:h-4 sm:w-4 text-blue-600" />
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-gray-700">İşlem Sayısı</p>
-                          <p className="text-lg font-bold text-blue-600">
+                          <p className="text-xs sm:text-sm font-medium text-gray-700">İşlem Sayısı</p>
+                          <p className="text-base sm:text-lg font-bold text-blue-600">
                             {topCategoryData.data.count || 0}
                           </p>
                         </div>
                       </div>
                     </div>
                     
-                    <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-4 border border-purple-100">
+                    <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-3 sm:p-4 border border-purple-100">
                       <div className="flex items-center space-x-2">
-                        <div className="p-1.5 bg-purple-100 rounded-lg">
-                          <DollarSign className="h-4 w-4 text-purple-600" />
+                        <div className="p-1 sm:p-1.5 bg-purple-100 rounded-lg">
+                          <DollarSign className="h-3 w-3 sm:h-4 sm:w-4 text-purple-600" />
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-gray-700">Ortalama</p>
-                          <p className="text-lg font-bold text-purple-600">
+                          <p className="text-xs sm:text-sm font-medium text-gray-700">Ortalama</p>
+                          <p className="text-base sm:text-lg font-bold text-purple-600">
                             {formatCurrency((topCategoryData.data.total || 0) / (topCategoryData.data.count || 1))}
                           </p>
                         </div>
@@ -230,15 +230,15 @@ export default function DashboardPage() {
                     </div>
                   </div>
                   
-                  {/* Insight */}
-                  <div className="bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl p-4 border border-amber-100">
-                    <div className="flex items-start space-x-3">
-                      <div className="p-1.5 bg-amber-100 rounded-lg mt-0.5">
-                        <TrendingUp className="h-4 w-4 text-amber-600" />
+                  {/* Insight - Mobile Responsive */}
+                  <div className="bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl p-3 sm:p-4 border border-amber-100">
+                    <div className="flex items-start space-x-2 sm:space-x-3">
+                      <div className="p-1 sm:p-1.5 bg-amber-100 rounded-lg mt-0.5">
+                        <TrendingUp className="h-3 w-3 sm:h-4 sm:w-4 text-amber-600" />
                       </div>
                       <div>
-                        <p className="text-sm font-medium text-amber-800 mb-1">💡 Analiz</p>
-                        <p className="text-sm text-amber-700">
+                        <p className="text-xs sm:text-sm font-medium text-amber-800 mb-1">💡 Analiz</p>
+                        <p className="text-xs sm:text-sm text-amber-700 leading-relaxed">
                           <strong>{topCategoryData.data.category}</strong> kategorisinde bu ay <strong>{topCategoryData.data.count}</strong> adet harcama yaparak 
                           toplam <strong>{formatCurrency(topCategoryData.data.total || 0)}</strong> harcadınız.
                         </p>
