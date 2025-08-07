@@ -47,6 +47,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     setIsLoading(false);
+
+    // Listen for token refresh events
+    const handleTokenRefresh = (event: CustomEvent) => {
+      console.log('AuthContext: Token refreshed, updating user state');
+      const { user } = event.detail;
+      if (user) {
+        // Remove the _refreshed timestamp before setting user
+        const { _refreshed, ...cleanUser } = user;
+        setUser(cleanUser);
+      }
+    };
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('tokenRefreshed', handleTokenRefresh as EventListener);
+      
+      return () => {
+        window.removeEventListener('tokenRefreshed', handleTokenRefresh as EventListener);
+      };
+    }
   }, []);
 
   const login = async (email: string, password: string, rememberMe = false) => {

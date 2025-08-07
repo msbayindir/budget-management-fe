@@ -85,6 +85,24 @@ api.interceptors.response.use(
           
           console.log('UserData cookie after refresh:', Cookies.get('userData'));
           
+          // Trigger AuthContext to re-check user state
+          // Force a re-render by updating a timestamp in userData cookie
+          const userData = Cookies.get('userData');
+          if (userData) {
+            try {
+              const userObj = JSON.parse(userData);
+              userObj._refreshed = Date.now(); // Add timestamp to force re-render
+              Cookies.set('userData', JSON.stringify(userObj));
+              
+              // Dispatch a custom event to notify AuthContext
+              if (typeof window !== 'undefined') {
+                window.dispatchEvent(new CustomEvent('tokenRefreshed', { detail: { user: userObj } }));
+              }
+            } catch (error) {
+              console.error('Error updating userData after refresh:', error);
+            }
+          }
+          
           // Update the original request with new token
           originalRequest.headers.Authorization = `Bearer ${accessToken}`;
           
